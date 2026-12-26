@@ -550,11 +550,15 @@
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
 
-            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="2">
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="14">
                 <!-- the count is the menu. all things selection live here, the main menu stays out of it -->
-                <DropDownButton Style="{StaticResource StatusBarButtonStyle}" Margin="-6,0,0,0"
-                                Content="{x:Bind ViewModel.SelectionText, Mode=OneWay}">
-                    <DropDownButton.Flyout>
+                <HyperlinkButton Style="{StaticResource StatusBarLinkStyle}" Click="Menu_Click"
+                                 AutomationProperties.Name="{x:Bind ViewModel.SelectionText, Mode=OneWay}">
+                    <StackPanel Orientation="Horizontal" Spacing="5">
+                        <TextBlock Text="{x:Bind ViewModel.SelectionText, Mode=OneWay}" />
+                        <FontIcon Glyph="&#xE70D;" FontSize="9" />
+                    </StackPanel>
+                    <FlyoutBase.AttachedFlyout>
                         <MenuFlyout Placement="TopEdgeAlignedLeft">
                             <MenuFlyoutItem x:Uid="MenuSelectAll" Command="{x:Bind ViewModel.SelectAllCommand}" />
                             <MenuFlyoutItem x:Uid="MenuSelectNone" Command="{x:Bind ViewModel.SelectNoneCommand}" />
@@ -566,8 +570,8 @@
                                 </MenuFlyoutItem.Icon>
                             </MenuFlyoutItem>
                         </MenuFlyout>
-                    </DropDownButton.Flyout>
-                </DropDownButton>
+                    </FlyoutBase.AttachedFlyout>
+                </HyperlinkButton>
                 <!-- databases live in DatabasesFlyout, any change there reloads this tab -->
                 <local:DatabasesFlyout x:Name="DatabasesLink" VerticalAlignment="Center" />
             </StackPanel>

@@ -4,6 +4,7 @@ using FluentCleaner.Services;
 using FluentCleaner.ViewModels;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Navigation;
 
 namespace FluentCleaner.Views;
@@ -67,6 +68,9 @@ public sealed partial class CleanerPage : Page, ISearchablePage, IPageActions, I
 
     // --- ISearchablePage -----------------------------------------------------
     public void OnSearch(string text) => ViewModel.SearchText = text;
+
+    // the count in the status bar is a link, links have no Flyout of their own
+    private void Menu_Click(object sender, RoutedEventArgs e) => FlyoutBase.ShowAttachedFlyout((FrameworkElement)sender);
 
     // Applying a seed runs Analyze, which only scans visible entries, so the filter goes.
     private async void ShareSelection_Click(object sender, RoutedEventArgs e)

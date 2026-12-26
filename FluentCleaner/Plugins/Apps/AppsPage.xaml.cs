@@ -27,6 +27,9 @@ public sealed partial class AppsPage : Page, ISearchablePage, IPageActions, IRef
         };
     }
 
+    // the count in the status bar is a link, links have no Flyout of their own
+    private void Menu_Click(object sender, RoutedEventArgs e) => FlyoutBase.ShowAttachedFlyout((FrameworkElement)sender);
+
     private void Rules_Click(object sender, RoutedEventArgs e) =>
         PluginPaths.Reveal("Apps", "AppRules.ini");
 

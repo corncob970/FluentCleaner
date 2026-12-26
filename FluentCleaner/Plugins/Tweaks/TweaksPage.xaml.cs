@@ -30,6 +30,9 @@ public sealed partial class TweaksPage : Page, ISearchablePage, IPageActions, IR
         };
     }
 
+    // the count in the status bar is a link, links have no Flyout of their own
+    private void Menu_Click(object sender, RoutedEventArgs e) => FlyoutBase.ShowAttachedFlyout((FrameworkElement)sender);
+
     private void Rules_Click(object sender, RoutedEventArgs e) =>
         PluginPaths.Reveal("Tweaks", "WinRules.ini");
 

@@ -3,6 +3,7 @@ using FluentCleaner.ViewModels;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.Windows.Storage.Pickers;
 
 namespace FluentCleaner.Views;
@@ -30,6 +31,9 @@ public sealed partial class DatabasesFlyout : UserControl
         // low priority, nobody hovers that fast. cleaner first
         Loaded += (_, _) => DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low, ViewModel.Refresh);
     }
+
+    // HyperlinkButton has no Flyout, Button does. so attach it and open it ourselves
+    private void Link_Click(object sender, RoutedEventArgs e) => FlyoutBase.ShowAttachedFlyout((FrameworkElement)sender);
 
     private void Flyout_Opening(object sender, object e) => ViewModel.Refresh();
 

@@ -175,9 +175,13 @@
             </Grid.ColumnDefinitions>
 
             <!-- the count is the menu, same as in the cleaner. AppRules.ini lives in there too -->
-            <DropDownButton Style="{StaticResource StatusBarButtonStyle}" Margin="-6,0,0,0"
-                            Content="{x:Bind ViewModel.SelectionText, Mode=OneWay}">
-                <DropDownButton.Flyout>
+            <HyperlinkButton Style="{StaticResource StatusBarLinkStyle}" Click="Menu_Click"
+                             AutomationProperties.Name="{x:Bind ViewModel.SelectionText, Mode=OneWay}">
+                <StackPanel Orientation="Horizontal" Spacing="5">
+                    <TextBlock Text="{x:Bind ViewModel.SelectionText, Mode=OneWay}" />
+                    <FontIcon Glyph="&#xE70D;" FontSize="9" />
+                </StackPanel>
+                <FlyoutBase.AttachedFlyout>
                     <MenuFlyout Placement="TopEdgeAlignedLeft">
                         <MenuFlyoutItem x:Uid="MenuSelectAll" Command="{x:Bind ViewModel.SelectAllCommand}" />
                         <MenuFlyoutItem x:Uid="MenuSelectNone" Command="{x:Bind ViewModel.SelectNoneCommand}" />
@@ -188,8 +192,8 @@
                             </MenuFlyoutItem.Icon>
                         </MenuFlyoutItem>
                     </MenuFlyout>
-                </DropDownButton.Flyout>
-            </DropDownButton>
+                </FlyoutBase.AttachedFlyout>
+            </HyperlinkButton>
 
             <TextBlock Grid.Column="1"
                        Text="{x:Bind ViewModel.StatusText, Mode=OneWay}"
